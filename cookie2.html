@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>My Letter To You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--rose:#ff4d6d;--blush:#ffb3c1;--gold:#f4c97e;--deep:#05000a}
+    html,body{height:100%;overflow-y:auto;overflow-x:hidden}
+    body{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:80px 20px 100px;font-family:'Poppins',sans-serif;position:relative;background:var(--deep)}
+
+    .bg-gradient{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(180,0,60,.22),transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(100,0,40,.18),transparent 45%),radial-gradient(ellipse at 50% 50%,rgba(30,0,15,.85),rgba(5,0,10,1) 100%);animation:gradShift 12s ease-in-out infinite alternate}
+    @keyframes gradShift{0%{background:radial-gradient(ellipse at 20% 80%,rgba(180,0,60,.22),transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(100,0,40,.18),transparent 45%),radial-gradient(ellipse at 50% 50%,rgba(30,0,15,.85),rgba(5,0,10,1) 100%)}100%{background:radial-gradient(ellipse at 70% 20%,rgba(200,0,70,.2),transparent 50%),radial-gradient(ellipse at 30% 80%,rgba(80,0,30,.18),transparent 45%),radial-gradient(ellipse at 50% 50%,rgba(35,0,18,.85),rgba(5,0,10,1) 100%)}}
+
+    #sparkles{position:fixed;inset:0;pointer-events:none;z-index:1}
+    .petal{position:fixed;top:0;pointer-events:none;z-index:2;animation:petalFall linear infinite;opacity:0}
+    @keyframes petalFall{0%{transform:translateY(-80px) rotate(0) translateX(0);opacity:0}8%{opacity:.8}90%{opacity:.5}100%{transform:translateY(108vh) rotate(720deg) translateX(50px);opacity:0}}
+    .heart{position:fixed;top:0;pointer-events:none;z-index:2;animation:heartRise linear infinite;opacity:0}
+    @keyframes heartRise{0%{transform:translateY(100vh) scale(.8);opacity:0}15%{opacity:.9}85%{opacity:.6}100%{transform:translateY(-8vh) scale(1.1);opacity:0}}
+    .falling-photo{position:fixed;top:-200px;pointer-events:none;z-index:3;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(255,77,109,.4),0 0 0 2px rgba(255,180,190,.2);animation:photoFall linear infinite;opacity:0}
+    .falling-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    @keyframes photoFall{0%{transform:translateY(-200px) rotate(var(--r,0deg));opacity:0}10%{opacity:.85}88%{opacity:.7}100%{transform:translateY(110vh) rotate(calc(var(--r,0deg) + 15deg));opacity:0}}
+    .orb{position:fixed;pointer-events:none;z-index:1;border-radius:50%;animation:orbFloat ease-in-out infinite alternate}
+    @keyframes orbFloat{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-30px) scale(1.05)}}
+
+    .letter-card{position:relative;z-index:10;width:min(760px,100%);padding:58px 54px;color:white;background:rgba(255,255,255,.08);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);border-radius:30px;box-shadow:0 0 0 1px rgba(255,180,190,.16),0 20px 80px rgba(0,0,0,.6),inset 0 0 80px rgba(255,77,109,.04);animation:cardReveal 1.8s cubic-bezier(.16,1,.3,1) forwards;margin:0 auto}
+    .letter-card::before{content:'';position:absolute;inset:-1px;border-radius:31px;background:linear-gradient(135deg,rgba(255,77,109,.3),transparent 35%,rgba(255,180,190,.1) 65%,rgba(255,77,109,.25));z-index:-1;animation:borderGlow 3.5s ease-in-out infinite alternate}
+    @keyframes borderGlow{0%{opacity:.45}100%{opacity:1}}
+    @keyframes cardReveal{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+    .letter-title{font-family:'Great Vibes',cursive;font-size:clamp(48px,8vw,66px);text-align:center;margin-bottom:8px;background:linear-gradient(135deg,#fff 20%,var(--blush) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 22px rgba(255,77,109,.55));animation:titleGlow 2.8s ease-in-out infinite}
+    @keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(255,77,109,.45))}50%{filter:drop-shadow(0 0 40px rgba(255,77,109,.85))}}
+    .subtitle{text-align:center;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.88;margin-bottom:28px}
+    .divider{display:flex;align-items:center;gap:12px;margin:20px 0;opacity:.28}
+    .divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+
+    .letter-body{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.6vw,20px);line-height:2;color:rgba(255,248,252,.93)}
+    .letter-body p{margin-bottom:24px}
+    .letter-body p:last-of-type{margin-bottom:0}
+    .hl{color:var(--blush);font-style:italic;font-weight:600}
+    .signature{font-family:'Great Vibes',cursive;font-size:clamp(30px,5vw,40px);color:var(--blush);margin-top:30px;text-align:right;filter:drop-shadow(0 0 12px rgba(255,77,109,.45))}
+
+    .btn-wrap{text-align:center;margin-top:38px}
+    .continue-btn{display:inline-flex;align-items:center;gap:10px;padding:17px 45px;text-decoration:none;color:white;font-size:16px;font-weight:500;border-radius:50px;background:linear-gradient(135deg,var(--rose),#c9184a);box-shadow:0 6px 30px rgba(255,77,109,.5);animation:glowPulse 2.5s ease-in-out infinite;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    .continue-btn:hover{transform:scale(1.07) translateY(-3px);box-shadow:0 10px 44px rgba(255,77,109,.78)}
+    @keyframes glowPulse{0%,100%{box-shadow:0 6px 30px rgba(255,77,109,.5)}50%{box-shadow:0 6px 44px rgba(255,77,109,.75),0 0 0 14px rgba(255,77,109,.09)}}
+    .page-out{animation:pageOut .65s ease forwards}
+    @keyframes pageOut{to{opacity:0;transform:scale(.96)}}
+
+    @media(max-width:760px){
+      .letter-card{padding:48px 28px;border-radius:22px}
+      .continue-btn{width:100%;justify-content:center;padding:15px 24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <canvas id="sparkles"></canvas>
+
+  <div class="orb" style="width:300px;height:300px;top:10%;left:-5%;background:radial-gradient(circle,rgba(255,77,109,.12),transparent 70%);animation-duration:7s"></div>
+  <div class="orb" style="width:250px;height:250px;bottom:15%;right:-4%;background:radial-gradient(circle,rgba(244,201,126,.08),transparent 70%);animation-duration:9s;animation-delay:2s"></div>
+
+  <div class="letter-card" id="main">
+    <div class="letter-title">To My Cookie ❤️</div>
+    <div class="subtitle">✦ A Letter From The Heart ✦</div>
+    <div class="divider"><div class="divider-line"></div><span style="color:#ffb3c1;font-size:16px">🌹</span><div class="divider-line"></div></div>
+    <div class="letter-body">
+      <p>My Princess🤍,</p>
+      <p>Seven months with you, and it still feels like I'm discovering something new about you every day. What started as something simple has grown into something <span class="hl">real, steady, and rare</span>.</p>
+      <p>From random conversations, to inside jokes, to becoming best friends, to <span class="hl">us</span>. I didn't plan for any of this, but I wouldn't trade it for anything.</p>
+      <p>It's the little things for me. the way you think, the way you talk, the way you carry yourself. You have this <span class="hl">calm, beautiful energy</span> that just makes everything feel right.</p>
+      <p>You've become <span class="hl">my favourite person</span> without even trying, and somehow, being with you just makes life make more sense.</p>
+      <p>Seven months down, and I'm still here, still choosing you, still wanting more with you.</p>
+      <div class="signature">From Your Peach 💕</div>
+    </div>
+    <div class="btn-wrap">
+      <a href="cookie3.html" class="continue-btn" id="btn">One Last Thing ❤️ →</a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+  /* ═══════════ MUSIC — continue from localStorage ═══════════ */
+  const music = document.getElementById('bgMusic');
+
+  function tryRestoreAndPlay() {
+    music.volume = 0.65;
+    const saved = localStorage.getItem('love_time');
+    music.addEventListener('loadedmetadata', function onMeta() {
+      music.removeEventListener('loadedmetadata', onMeta);
+      if (saved) music.currentTime = parseFloat(saved);
+      music.play().catch(() => {});
+    }, {once: true});
+    /* If metadata already loaded */
+    if (music.readyState >= 1 && saved) {
+      music.currentTime = parseFloat(saved);
+    }
+    music.play().catch(() => {});
+  }
+
+  window.addEventListener('load', tryRestoreAndPlay);
+
+  /* Fallback: first tap anywhere starts music */
+  document.body.addEventListener('click', () => music.play().catch(() => {}), {once: true});
+
+  /* Keep saving progress */
+  setInterval(() => {
+    if (!music.paused && music.currentTime > 0)
+      localStorage.setItem('love_time', music.currentTime);
+  }, 350);
+
+  /* ═══════════ NAVIGATE to page 3 — STOP music ═══════════ */
+  document.getElementById('btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    /* Stop and wipe the love.mp3 state */
+    music.pause();
+    music.currentTime = 0;
+    localStorage.removeItem('love_time');
+
+    const dest = this.href;
+    document.getElementById('main').classList.add('page-out');
+    setTimeout(() => location.href = dest, 700);
+  });
+
+  /* ═══════════ SPARKLES ═══════════ */
+  const cv = document.getElementById('sparkles'), cctx = cv.getContext('2d');
+  function resize() { cv.width = innerWidth; cv.height = innerHeight; } resize();
+  window.addEventListener('resize', resize);
+  const SP = Array.from({length: window.innerWidth < 800 ? 45 : 100}, () => ({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.9+.3,a:Math.random()*Math.PI*2,sp:Math.random()*.013+.004,dr:Math.random()*.45-.22}));
+  function drawSp(){cctx.clearRect(0,0,cv.width,cv.height);SP.forEach(s=>{s.a+=s.sp;s.x+=s.dr;if(s.x>cv.width)s.x=0;if(s.x<0)s.x=cv.width;const al=(Math.sin(s.a)+1)/2;cctx.beginPath();cctx.arc(s.x,s.y,s.r,0,Math.PI*2);cctx.fillStyle=`rgba(255,215,228,${al*.88})`;cctx.shadowBlur=7;cctx.shadowColor='rgba(255,180,200,.75)';cctx.fill()});requestAnimationFrame(drawSp)}
+  drawSp();
+
+  /* ═══════════ PETALS & HEARTS ═══════════ */
+  const _isMob = window.innerWidth < 800;
+  const PE=['🌹','🌸','💮','🏵️','✨','💝'];
+  function spawnPetal(){const p=document.createElement('div');p.className='petal';p.textContent=PE[Math.floor(Math.random()*PE.length)];p.style.cssText=`left:${Math.random()*100}vw;animation-duration:${11+Math.random()*13}s;animation-delay:${Math.random()*5}s;font-size:${12+Math.random()*16}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),32000)}
+  const _pi=_isMob?6:12; for(let i=0;i<_pi;i++)setTimeout(()=>spawnPetal(),i*600);setInterval(spawnPetal,_isMob?4500:2800);
+  const HE=['❤️','💕','💗','💖'];
+  function spawnHeart(){const h=document.createElement('div');h.className='heart';h.textContent=HE[Math.floor(Math.random()*HE.length)];h.style.cssText=`left:${Math.random()*100}vw;animation-duration:${8+Math.random()*9}s;animation-delay:${Math.random()*3}s;font-size:${14+Math.random()*16}px`;document.body.appendChild(h);setTimeout(()=>h.remove(),22000)}
+  const _hi=_isMob?4:8; for(let i=0;i<_hi;i++)setTimeout(()=>spawnHeart(),i*800);setInterval(spawnHeart,_isMob?5000:3200);
+
+  /* ═══════════ FALLING PHOTOS ═══════════ */
+  const photos=['her.jpeg','her2.jpeg','her3.jpeg','her4.jpeg','her5.jpeg'];
+  const rotations=['-8deg','6deg','-4deg','9deg','-11deg','5deg'];
+  function spawnPhoto(){const d=document.createElement('div');d.className='falling-photo';const rot=rotations[Math.floor(Math.random()*rotations.length)];d.style.cssText=`left:${-5+Math.random()*80}vw;--r:${rot};width:${80+Math.random()*80}px;height:${110+Math.random()*90}px;animation-duration:${14+Math.random()*10}s;animation-delay:${Math.random()*6}s`;const img=document.createElement('img');img.src=photos[Math.floor(Math.random()*photos.length)];img.loading='lazy';d.appendChild(img);document.body.appendChild(d);setTimeout(()=>d.remove(),35000)}
+  if(!_isMob){for(let i=0;i<5;i++)setTimeout(()=>spawnPhoto(),i*1200);setInterval(spawnPhoto,4500);}
+  else{for(let i=0;i<2;i++)setTimeout(()=>spawnPhoto(),i*2000);setInterval(spawnPhoto,8000);}
+  </script>
+</body>
+</html>
